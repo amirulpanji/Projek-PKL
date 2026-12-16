@@ -1,6 +1,20 @@
 @media (max-width: 767.98px) {
+  .quote-section {
+    padding: 95px 0;
+  }
+
   .decor-leaf {
-    width: 150px;
+    width: 72px;
+  }
+
+  .leaf-top-right {
+    top: -18px;
+    right: -12px;
+  }
+
+  .leaf-bottom-left {
+    bottom: -18px;
+    left: -12px;
   }
 
   .event-cards-row {

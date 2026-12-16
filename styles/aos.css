@@ -3,7 +3,7 @@
    ========================================= */
 [data-aos] {
   opacity: 0;
-  transition-property: opacity, translate, scale, transform;
+  transition-property: opacity, translate, scale;
   transition-duration: 0.85s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, translate, scale, transform;
@@ -33,7 +33,6 @@
   translate: 0 0;
 }
 
-/* Variasi Animasi Flip 3D */
 [data-aos="flip-left"] {
   transform: perspective(1000px) rotateY(-90deg);
 }
@@ -50,7 +49,6 @@
   transform: perspective(1000px) rotateX(90deg);
 }
 
-/* State Aktif saat Elemen Terlihat */
 [data-aos].aos-animate {
   opacity: 1;
   translate: 0 0;
@@ -58,13 +56,106 @@
 }
 
 [data-aos^="flip-"].aos-animate {
-  transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
 }
 
-/* Variasi Delay */
 [data-aos-delay="100"] { transition-delay: 0.1s; }
 [data-aos-delay="150"] { transition-delay: 0.15s; }
 [data-aos-delay="200"] { transition-delay: 0.2s; }
 [data-aos-delay="250"] { transition-delay: 0.25s; }
 [data-aos-delay="300"] { transition-delay: 0.3s; }
 [data-aos-delay="400"] { transition-delay: 0.4s; }
+
+/* =========================================
+   2. AMBIENT ANIMATIONS (BUNGA & ORNAMEN)
+   ========================================= */
+
+/* Daun & buket bunga goyang tertiup angin */
+@keyframes windSway {
+  0%, 100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3.5deg;
+  }
+}
+
+@keyframes windSwayReverse {
+  0%, 100% {
+    rotate: 3deg;
+  }
+  50% {
+    rotate: -3.5deg;
+  }
+}
+
+/* Mawar background berdenyut & goyang sangat halus */
+@keyframes roseBreathe {
+  0%, 100% {
+    rotate: -1.5deg;
+    scale: 1;
+  }
+  50% {
+    rotate: 2deg;
+    scale: 1.03;
+  }
+}
+
+/* Frame hero & burung melayang lembut */
+@keyframes floatVertical {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+/* Cincin melayang + kilau emas */
+@keyframes ringFloatGlow {
+  0%, 100% {
+    translate: 0 0;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  }
+  50% {
+    translate: 0 -8px;
+    filter: drop-shadow(0 10px 20px rgba(245, 200, 120, 0.45));
+  }
+}
+
+@keyframes handFloat {
+  0%, 100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -10px;
+    rotate: 5deg;
+  }
+}
+
+/* Awan bergerak pelan ke samping */
+@keyframes cloudDrift {
+  0%, 100% {
+    scale: 1.05;
+    translate: -10px 0;
+  }
+  50% {
+    scale: 1.05;
+    translate: 10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  * {
+    animation: none !important;
+  }
+}
