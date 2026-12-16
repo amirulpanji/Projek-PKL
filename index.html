@@ -59,6 +59,12 @@
         </svg>
       </div>
 
+      <!-- Sapaan Nama Tamu Otomatis (?to=...) -->
+      <div id="guestGreeting" class="guest-greeting mx-auto mt-4 d-none">
+        <p class="guest-label fs12 mb-1">Dear Mr/Mrs</p>
+        <p id="guestNameDisplay" class="guest-name fs16 fw-medium mb-0"></p>
+      </div>
+
       <button type="button" id="openInvitationBtn" class="btn-open-invitation fs36 mt-5">
         Open Invitation
       </button>
@@ -333,7 +339,7 @@
         <div class="rsvp-card">
           <form id="rsvpForm">
             <div class="mb-2">
-              <input type="text" class="form-control fs16" placeholder="Type your name" required />
+              <input type="text" id="rsvpNameInput" class="form-control fs16" placeholder="Type your name" required />
             </div>
             <div class="mb-2">
               <input type="tel" class="form-control fs16" placeholder="Type your phone number" required />
@@ -475,6 +481,29 @@
       openInvitation();
     }
   });
+
+  // Membaca nama tamu dari parameter URL (?to=Nama+Tamu)
+  function initGuestName() {
+    const params = new URLSearchParams(window.location.search);
+    const rawGuest = params.get('to') || params.get('kepada');
+
+    if (rawGuest && rawGuest.trim() !== '') {
+      const cleanName = rawGuest.trim();
+      const guestGreeting = document.getElementById('guestGreeting');
+      const guestNameDisplay = document.getElementById('guestNameDisplay');
+      const rsvpNameInput = document.getElementById('rsvpNameInput');
+
+      // Menggunakan textContent agar aman dari karakter HTML/script
+      guestNameDisplay.textContent = cleanName;
+      guestGreeting.classList.remove('d-none');
+
+      if (rsvpNameInput) {
+        rsvpNameInput.value = cleanName;
+      }
+    }
+  }
+
+  initGuestName();
   </script>
 </body>
 </html>

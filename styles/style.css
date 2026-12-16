@@ -249,6 +249,26 @@ body.cover-locked {
   }
 }
 
+/* Sapaan Nama Tamu di Cover Amplop */
+.guest-greeting {
+  max-width: 310px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+}
+
+.guest-label {
+  color: #cbd5e1;
+  letter-spacing: 0.4px;
+}
+
+.guest-name {
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
 /* 1. Hero Section */
 .hero-frame-wrapper {
   max-width: 255px;
