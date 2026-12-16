@@ -363,64 +363,121 @@
   </main>
 
   <!-- 8. WISHES & RSVP SECTION -->
-  <section class="rsvp-section position-relative overflow-hidden">
-    <div class="container position-relative z-3">
-      <div class="birds-divider text-center mb-2" aria-hidden="true">
-        <svg width="260" height="36" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 18C14 13 18 13 21 17C24 13 28 13 32 18" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M48 10C51 6 55 6 57 9C60 6 63 6 66 10" stroke="#6C778D" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M88 22C92 17 96 17 99 21C102 17 106 17 110 22" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M132 12C136 7 140 7 143 11C146 7 150 7 154 12" stroke="#6C778D" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M178 20C181 16 185 16 187 19C190 16 193 16 196 20" stroke="#6C778D" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M218 11C222 6 226 6 229 10C232 6 236 6 240 11" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
+<section class="rsvp-section position-relative overflow-hidden py-5">
+  <div class="container z-2">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <h2 class="script-heading fs44 text-navy mb-2">Wishes & RSVP</h2>
+      <p class="section-desc text-navy fs18 mx-auto mb-0">
+        Please confirm your attendance and send us your warm well-wishes and prayers as we embark on this new journey together!
+      </p>
+    </div>
+
+    <!-- Form RSVP -->
+    <div class="rsvp-box-wrapper mx-auto mb-4" data-aos="zoom-in" data-aos-delay="200">
+      <div class="gift-box-bg" aria-hidden="true">
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
       </div>
 
-      <div class="text-center mb-4">
-        <h2 class="script-heading fs44 text-navy mb-2">Wishes & RSVP</h2>
-        <p class="section-desc fs18 text-navy mx-auto mb-0">
-          Help us prepare for this special occasion by confirming your attendance. And please, don't forget to leave a few words of well-wishes and prayers as we embark on this new journey together!
-        </p>
-      </div>
-
-      <div class="rsvp-box-wrapper mx-auto mb-2">
-        <div class="gift-box-bg" aria-hidden="true">
-          <div class="ribbon-vertical"></div>
-          <div class="ribbon-horizontal"></div>
-        </div>
-
-        <div class="rsvp-card">
-          <form id="rsvpForm">
-            <div class="mb-2">
-              <input type="text" id="rsvpNameInput" class="form-control fs16" placeholder="Type your name" required />
-            </div>
-            <div class="mb-2">
-              <input type="tel" class="form-control fs16" placeholder="Type your phone number" required />
-            </div>
-            <div class="mb-2">
-              <select class="form-select fs16" aria-label="Guest count">
-                <option value="1" selected>1 Guest</option>
-                <option value="2">2 Guests</option>
-                <option value="0">Unable to Attend</option>
-              </select>
-            </div>
-            <div class="mb-3">
-              <textarea class="form-control fs16" rows="4" placeholder="Type your wishes" required></textarea>
-            </div>
-            <div class="text-center">
-              <button type="submit" class="btn btn-slate fs12 px-4">
-                Send <i class="bi bi-send ms-1"></i>
-              </button>
-            </div>
-          </form>
-        </div>
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="mb-2">
+            <input type="text" id="rsvpNameInput" class="form-control fs16" placeholder="Type your name" required />
+          </div>
+          <div class="mb-2">
+            <input type="tel" id="rsvpPhoneInput" class="form-control fs16" placeholder="Type your phone number" required />
+          </div>
+          <div class="mb-2">
+            <select id="rsvpAttendanceInput" class="form-select fs16" aria-label="Guest count">
+              <option value="Hadir (1 Tamu)" selected>1 Guest</option>
+              <option value="Hadir (2 Tamu)">2 Guests</option>
+              <option value="Berhalangan Hadir">Unable to Attend</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <textarea id="rsvpMessageInput" class="form-control fs16" rows="4" placeholder="Type your wishes" required></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-slate fs12 px-4">
+              Send <i class="bi bi-send ms-1"></i>
+            </button>
+          </div>
+          <p id="rsvpFeedback" class="rsvp-feedback fs12 text-center mt-2 mb-0 d-none">
+            Terima kasih! Konfirmasi & ucapanmu sudah terkirim.
+          </p>
+        </form>
       </div>
     </div>
 
-    <div class="clouds-footer" aria-hidden="true">
+<div class="wishes-wall-wrapper mx-auto mt-5 pt-2 mb-4" data-aos="fade-up" data-aos-delay="250">
+  <div class="d-flex align-items-center justify-content-between mb-3 px-1">
+    <div class="d-flex align-items-center gap-2">
+      <span class="fs16 fw-semibold text-navy">Ucapan & Doa Tamu</span>
+      <span id="wishesCount" class="wishes-count-badge fs12">3 Ucapan</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="wishPrevBtn" class="wish-nav-btn" aria-label="Ucapan sebelumnya">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button type="button" id="wishNextBtn" class="wish-nav-btn" aria-label="Ucapan berikutnya">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="wishesList" class="wishes-slider-track">
+    <div class="wish-slide text-start">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <div class="min-w-0">
+          <strong class="wish-author fs16 text-navy d-block text-truncate">Rina & Dimas</strong>
+          <span class="wish-time fs12 d-block">Baru saja</span>
+        </div>
+        <span class="wish-badge fs12 is-present">Hadir (2 Tamu)</span>
+      </div>
+      <div class="wish-body-box">
+        <p class="wish-message fs16 mb-0">“Selamat menempuh hidup baru Ninik & Sukim! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.”</p>
+      </div>
+    </div>
+
+    <div class="wish-slide text-start">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <div class="min-w-0">
+          <strong class="wish-author fs16 text-navy d-block text-truncate">Fajar Pratama</strong>
+          <span class="wish-time fs12 d-block">2 jam lalu</span>
+        </div>
+        <span class="wish-badge fs12 is-present">Hadir (1 Tamu)</span>
+      </div>
+      <div class="wish-body-box">
+        <p class="wish-message fs16 mb-0">“Barakallahu lakuma wa baraka alaikuma. Lancar terus sampai hari H bro!”</p>
+      </div>
+    </div>
+
+    <div class="wish-slide text-start">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <div class="min-w-0">
+          <strong class="wish-author fs16 text-navy d-block text-truncate">Keluarga Besar Bpk. Hendra</strong>
+          <span class="wish-time fs12 d-block">1 hari lalu</span>
+        </div>
+        <span class="wish-badge fs12 is-absent">Berhalangan Hadir</span>
+      </div>
+      <div class="wish-body-box">
+        <p class="wish-message fs16 mb-0">“Mohon maaf belum bisa hadir langsung, doa terbaik selalu menyertai pernikahan kalian berdua.”</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="wishesDots" class="wishes-dots d-flex justify-content-center align-items-center gap-2 mt-3">
+    <button type="button" class="wish-dot active" data-index="0" aria-label="Slide ucapan 1"></button>
+    <button type="button" class="wish-dot" data-index="1" aria-label="Slide ucapan 2"></button>
+    <button type="button" class="wish-dot" data-index="2" aria-label="Slide ucapan 3"></button>
+  </div>
+</div>
+
+  <div class="clouds-footer" aria-hidden="true">
       <img src="assets/imgs/cloud.png" alt="" />
-    </div>
-  </section>
+  </div>
+</section>
 
   <!-- 9. FOOTER -->
   <footer class="site-footer text-center py-4 position-relative z-3">
@@ -559,14 +616,19 @@
   initGuestName();
 
   // Countdown Timer menuju hari H (WIB / UTC+7)
+  // Countdown Timer menuju hari H (WIB / UTC+7)
   function initCountdown() {
-    // Ubah tanggal target di bawah ini sesuai jadwal pernikahan (Format: YYYY-MM-DDTHH:mm:ss+07:00)
+    // Sesuaikan tanggal target pernikahan (Format: YYYY-MM-DDTHH:mm:ss+07:00)
     const targetDate = new Date('2026-12-07T09:00:00+07:00').getTime();
 
     const daysEl = document.getElementById('cdDays');
     const hoursEl = document.getElementById('cdHours');
     const minutesEl = document.getElementById('cdMinutes');
     const secondsEl = document.getElementById('cdSeconds');
+
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    let timerInterval = null;
 
     function updateTimer() {
       const now = Date.now();
@@ -577,7 +639,7 @@
         hoursEl.textContent = '00';
         minutesEl.textContent = '00';
         secondsEl.textContent = '00';
-        clearInterval(timerInterval);
+        if (timerInterval) clearInterval(timerInterval);
         return;
       }
 
@@ -593,10 +655,197 @@
     }
 
     updateTimer();
-    const timerInterval = setInterval(updateTimer, 1000);
+    timerInterval = setInterval(updateTimer, 1000);
   }
-
-  initCountdown();
   </script>
+  <script>
+  (function () {
+    const STORAGE_KEY = 'wedding_ninik_sukim_wishes_v3';
+    const wishesList = document.getElementById('wishesList');
+    const wishesCount = document.getElementById('wishesCount');
+    const wishesDots = document.getElementById('wishesDots');
+    const prevBtn = document.getElementById('wishPrevBtn');
+    const nextBtn = document.getElementById('wishNextBtn');
+    const rsvpForm = document.getElementById('rsvpForm') || document.querySelector('.rsvp-card form');
+
+    if (!wishesList) return;
+
+    const defaultWishes = [
+      {
+        name: 'Reza & Ladesh',
+        attendance: 'Hadir (2 Tamu)',
+        message: 'Selamat menempuh hidup baru Ninik & Sukim! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.',
+        time: 'Baru saja'
+      },
+      {
+        name: 'Afgan Mareno',
+        attendance: 'Hadir (1 Tamu)',
+        message: 'Barakallahu lakuma wa baraka alaikuma. Lancar terus sampai hari H bro!',
+        time: '2 jam lalu'
+      },
+      {
+        name: 'Keluarga Besar Bpk. Fuad',
+        attendance: 'Berhalangan Hadir',
+        message: 'Mohon maaf belum bisa hadir langsung, doa terbaik selalu menyertai pernikahan kalian berdua.',
+        time: '1 hari lalu'
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, "'");
+    }
+
+    function getWishes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...defaultWishes];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultWishes];
+      } catch {
+        return [...defaultWishes];
+      }
+    }
+
+    function saveWishes(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (err) {
+        console.warn('Gagal menyimpan ucapan:', err);
+      }
+    }
+
+    function getStep() {
+      return wishesList.clientWidth + 16;
+    }
+
+    function getCurrentIndex() {
+      const step = getStep();
+      if (step <= 0) return 0;
+      const total = wishesList.querySelectorAll('.wish-slide').length;
+      return Math.min(total - 1, Math.max(0, Math.round(wishesList.scrollLeft / step)));
+    }
+
+    function goToSlide(index) {
+      const total = wishesList.querySelectorAll('.wish-slide').length;
+      if (!total) return;
+      const safeIndex = (index + total) % total;
+      wishesList.scrollTo({
+        left: safeIndex * getStep(),
+        behavior: 'smooth'
+      });
+    }
+
+    function updateActiveDot() {
+      if (!wishesDots) return;
+      const dots = wishesDots.querySelectorAll('.wish-dot');
+      const activeIndex = getCurrentIndex();
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    function renderWishes() {
+      const list = getWishes();
+      if (wishesCount) {
+        wishesCount.textContent = `${list.length} Ucapan`;
+      }
+
+      wishesList.innerHTML = list
+        .map((item) => {
+          const safeName = escapeHtml(item.name || 'Tamu');
+          const safeAtt = escapeHtml(item.attendance || 'Hadir');
+          const safeMsg = escapeHtml(item.message || '');
+          const safeTime = escapeHtml(item.time || 'Baru saja');
+          const isAbsent = safeAtt.toLowerCase().includes('berhalangan') || safeAtt === '0';
+
+          return `
+            <div class="wish-slide text-start">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <strong class="wish-author fs16 text-navy d-block text-truncate">${safeName}</strong>
+                  <span class="wish-time fs12 d-block">${safeTime}</span>
+                </div>
+                <span class="wish-badge fs12 ${isAbsent ? 'is-absent' : 'is-present'}">${safeAtt}</span>
+              </div>
+              <div class="wish-body-box">
+                <p class="wish-message fs16 mb-0">“${safeMsg}”</p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (wishesDots) {
+        wishesDots.innerHTML = list
+          .map(
+            (_, idx) =>
+              `<button type="button" class="wish-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Slide ucapan ${idx + 1}"></button>`
+          )
+          .join('');
+
+        wishesDots.querySelectorAll('.wish-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            goToSlide(Number(dot.dataset.index));
+          });
+        });
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => goToSlide(getCurrentIndex() - 1));
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => goToSlide(getCurrentIndex() + 1));
+    }
+
+    wishesList.addEventListener('scroll', updateActiveDot, { passive: true });
+    renderWishes();
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const nameInput = document.getElementById('rsvpNameInput') || rsvpForm.querySelector('input[type="text"]');
+        const attendanceInput = document.getElementById('rsvpAttendanceInput') || rsvpForm.querySelector('select');
+        const messageInput = document.getElementById('rsvpMessageInput') || rsvpForm.querySelector('textarea');
+        const feedbackEl = document.getElementById('rsvpFeedback');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+        const attendance =
+          attendanceInput && attendanceInput.options[attendanceInput.selectedIndex]
+            ? attendanceInput.options[attendanceInput.selectedIndex].text
+            : 'Hadir';
+
+        if (!name || !message) return;
+
+        const current = getWishes();
+        current.unshift({
+          name,
+          attendance,
+          message,
+          time: 'Baru saja'
+        });
+
+        saveWishes(current);
+        renderWishes();
+
+        if (messageInput) messageInput.value = '';
+        goToSlide(0);
+
+        if (feedbackEl) {
+          feedbackEl.classList.remove('d-none');
+          setTimeout(() => feedbackEl.classList.add('d-none'), 3500);
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>

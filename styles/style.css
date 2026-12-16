@@ -1,24 +1,24 @@
 @font-face {
   font-family: ClassiqueScript;
-  src: url('/assets/fonts/ClassiqueScript.woff2') format('woff2');
+  src: url('/assets/fonts/classiquescript/ClassiqueScript.otf') format('otf');
   font-display: swap;
 }
 
 @font-face {
   font-family: ButlerRoman;
-  src: url('/assets/fonts/ButlerRoman.woff2') format('woff2');
+  src: url('/assets/fonts/butler/Butler FREE/Webfont formats/Woff2/Butler-Free-Rmn.woff2') format('woff2');
   font-display: swap;
 }
 
 @font-face {
   font-family: ButlerMedium;
-  src: url('/assets/fonts/ButlerMedium.woff2') format('woff2');
+  src: url('/assets/fonts/butler/Butler FREE/Webfont formats/Woff2/Butler-Free-Med.woff2') format('woff2');
   font-display: swap;
 }
 
 @font-face {
   font-family: ButlerSemibold;
-  src: url('/assets/fonts/ButlerSemibold.woff2') format('woff2');
+  src: url('/assets/fonts/butler/Butler FREE/Webfont formats/Woff2/Butler-Free-SBd.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -698,7 +698,6 @@ body.cover-locked {
 .rsvp-section {
   background: linear-gradient(180deg, #dde2ef 0%, #e7ebf5 65%, #cfd7e8 100%);
   color: var(--navy-bg);
-  padding: 64px 0 56px; /* Tinggi section ringkas & proporsional */
 }
 
 .rsvp-box-wrapper {
@@ -707,6 +706,141 @@ body.cover-locked {
   max-width: 90vw;
   margin-top: 40px;
   z-index: 3;
+}
+
+/* Feedback Form RSVP */
+.rsvp-feedback {
+  color: #198754;
+  font-weight: 600;
+}
+
+/* Live Wishes Wall — Horizontal Slider */
+.wishes-wall-wrapper {
+  max-width: 440px;
+  position: relative;
+  z-index: 3;
+}
+
+.wishes-count-badge {
+  background-color: var(--slate-btn);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Tombol Panah Kiri & Kanan */
+.wish-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--navy-bg);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--navy-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.wish-nav-btn:hover {
+  background-color: var(--navy-bg);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.wish-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 4px 2px;
+}
+
+/* Track Horizontal Scroll Snap (Tanpa Scrollbar Kasar) */
+.wishes-slider-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 0 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wishes-slider-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Kartu Ucapan */
+.wish-item {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(15, 29, 58, 0.22);
+  border-top: 4px solid var(--navy-bg);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(15, 29, 58, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wish-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wish-badge.is-present {
+  background-color: rgba(25, 135, 84, 0.14);
+  color: #146c43;
+}
+
+.wish-badge.is-absent {
+  background-color: rgba(108, 117, 125, 0.16);
+  color: #495057;
+}
+
+.wish-body-box {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 6px;
+  box-shadow: 0 6px 16px rgba(15, 29, 58, 0.08);
+}
+
+.wish-message {
+  color: #1e293b;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.wish-time {
+  color: #64748b;
+}
+
+/* Pagination Dots */
+.wish-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background-color: rgba(15, 29, 58, 0.25);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.wish-dot.active {
+  width: 22px;
+  background-color: var(--navy-bg);
 }
 
 .birds-divider.aos-animate {
@@ -760,7 +894,7 @@ body.cover-locked {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -2px;
+  bottom: 0;
   width: 100%;
   z-index: 1;
   pointer-events: none;
@@ -770,7 +904,7 @@ body.cover-locked {
   width: 100%;
   height: auto;
   display: block;
-  animation: cloudDrift 14s ease-in-out infinite;
+  animation: cloudDrift 8.3s linear infinite;
 }
 
 /* 9. Footer */
@@ -818,3 +952,33 @@ body.cover-locked {
   background-color: var(--navy-dark);
   opacity: 0.8;
 }
+/* Matikan animasi awan & kunci penuh ke seluruh tepi section */
+/* .clouds-footer,
+.clouds-footer img {
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+}
+
+.clouds-footer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.clouds-footer img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  display: block !important;
+} */
