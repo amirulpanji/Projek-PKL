@@ -1108,3 +1108,49 @@ body.cover-locked {
   opacity: 1;
   transform: scale(1);
 }
+
+/* =========================================
+   INTERACTIVE FEEDBACK (TOAST & COPY STATE)
+   ========================================= */
+.wedding-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: rgba(15, 29, 58, 0.95);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.wedding-toast i {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.wedding-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* State tombol saat nomor rekening berhasil disalin */
+.btn-copy-gift.is-copied,
+[data-copy].is-copied {
+  background-color: #146c43 !important;
+  border-color: #146c43 !important;
+  color: #ffffff !important;
+}

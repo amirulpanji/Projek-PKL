@@ -140,4 +140,11 @@
     max-width: 92vw;
     max-height: 74vh;
   }
+
+  .wedding-toast {
+    bottom: 20px;
+    max-width: 90vw;
+    white-space: normal;
+    text-align: center;
+  }
 }
