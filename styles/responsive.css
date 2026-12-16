@@ -118,4 +118,26 @@
     padding: 10px 12px !important;
     margin-top: 8px !important;
   }
+
+  .lightbox-nav-btn {
+    width: 34px;
+    height: 34px;
+    top: auto;
+    bottom: 24px;
+    transform: none;
+  }
+
+  .lightbox-nav-btn.prev {
+    left: calc(50% - 46px);
+  }
+
+  .lightbox-nav-btn.next {
+    right: calc(50% - 46px);
+  }
+
+  .lightbox-stage,
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 74vh;
+  }
 }
