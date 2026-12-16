@@ -580,9 +580,9 @@ body.cover-locked {
 
 .corner-bouquet {
   position: absolute;
-  bottom: -15px;
-  width: 165px;
-  max-width: 26vw;
+  bottom: -30px;
+  width: 255px;
+  max-width: 32vw;
   z-index: 3;
   pointer-events: none;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
@@ -590,17 +590,16 @@ body.cover-locked {
 }
 
 .bouquet-left {
-  left: -25px;
-  transform: rotate(32deg);
+  left: -112px;
+  transform: rotate(35deg);
   animation: windSway 5s ease-in-out infinite;
 }
 
 .bouquet-right {
-  right: -25px;
-  transform: scaleX(-1) rotate(32deg);
+  right: -112px;
+  transform: scaleX(-1) rotate(35deg);
   animation: windSwayReverse 5.5s ease-in-out infinite;
 }
-
 /* 7. Gallery Grid (Tinggi Kiri & Kanan Seimbang 540px) */
 .gallery-grid-wrapper {
   max-width: 540px;
