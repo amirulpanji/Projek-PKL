@@ -171,6 +171,35 @@
             </p>
           </div>
 
+          <div class="countdown-wrapper mx-auto mb-5" data-aos="fade-up" data-aos-delay="100">
+            <div class="row g-2 g-sm-3 justify-content-center">
+              <div class="col-3">
+                <div class="countdown-box text-center">
+                  <span id="cdDays" class="countdown-num fs24 fw-bold d-block">00</span>
+                  <span class="countdown-label fs12">Days</span>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box text-center">
+                  <span id="cdHours" class="countdown-num fs24 fw-bold d-block">00</span>
+                  <span class="countdown-label fs12">Hours</span>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box text-center">
+                  <span id="cdMinutes" class="countdown-num fs24 fw-bold d-block">00</span>
+                  <span class="countdown-label fs12">Minutes</span>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="countdown-box text-center">
+                  <span id="cdSeconds" class="countdown-num fs24 fw-bold d-block">00</span>
+                  <span class="countdown-label fs12">Seconds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="event-cards-stage position-relative mx-auto">
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-center event-cards-row">
               <!-- Card Akad -->
@@ -195,9 +224,21 @@
                     Jl. Krida Mandala, Sokaraja Tengah, Kec. Sokaraja, Banyumas
                   </p>
 
-                  <a href="https://maps.app.goo.gl/WkCkkvD31iNDKcsE6" target="_blank" rel="noopener" class="btn btn-slate fs12">
-                    View Location <i class="bi bi-geo-alt-fill ms-1"></i>
-                  </a>
+                 <div class="d-flex align-items-center justify-content-center gap-2">
+              <a href="https://maps.app.goo.gl/WkCkkvD31iNDKcsE6" target="_blank" rel="noopener" class="btn btn-slate fs12">
+                View Location <i class="bi bi-geo-alt-fill ms-1"></i>
+              </a>
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Ninik+%26+Sukim&dates=20261207T090000/20261207T110000&ctz=Asia/Jakarta&details=Akad+Nikah+Ninik+Yulianti+%26+Sukimin+Prayogo&location=Masjid+Dalailul+Khoerot,+Sokaraja,+Banyumas"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-slate fs12"
+                title="Save Akad to Google Calendar"
+                aria-label="Save Akad to Google Calendar"
+              >
+                <i class="bi bi-calendar-plus"></i>
+              </a>
+            </div>
                 </div>
 
                 <div class="card-suit bottom-right inverted fs16">
@@ -226,9 +267,21 @@
                     Jl. Dr. Angka No 56, Sokanegara, Kec. Purwokerto Timur, Banyumas
                   </p>
 
-                  <a href="https://maps.app.goo.gl/BP1fyh4RiVGM4Foz6" target="_blank" rel="noopener" class="btn btn-slate fs12">
-                    View Location <i class="bi bi-geo-alt-fill ms-1"></i>
-                  </a>
+                  <div class="d-flex align-items-center justify-content-center gap-2">
+              <a href="https://maps.app.goo.gl/BP1fyh4RiVGM4Foz6" target="_blank" rel="noopener" class="btn btn-slate fs12">
+                View Location <i class="bi bi-geo-alt-fill ms-1"></i>
+              </a>
+              <a
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Ninik+%26+Sukim&dates=20261207T130000/20261207T170000&ctz=Asia/Jakarta&details=Resepsi+Pernikahan+Ninik+Yulianti+%26+Sukimin+Prayogo&location=Hotel+Java+Heritage,+Purwokerto+Timur,+Banyumas"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline-slate fs12"
+                title="Save Resepsi to Google Calendar"
+                aria-label="Save Resepsi to Google Calendar"
+              >
+                <i class="bi bi-calendar-plus"></i>
+              </a>
+            </div>
                 </div>
 
                 <div class="card-suit bottom-right inverted fs16">
@@ -504,6 +557,46 @@
   }
 
   initGuestName();
+
+  // Countdown Timer menuju hari H (WIB / UTC+7)
+  function initCountdown() {
+    // Ubah tanggal target di bawah ini sesuai jadwal pernikahan (Format: YYYY-MM-DDTHH:mm:ss+07:00)
+    const targetDate = new Date('2026-12-07T09:00:00+07:00').getTime();
+
+    const daysEl = document.getElementById('cdDays');
+    const hoursEl = document.getElementById('cdHours');
+    const minutesEl = document.getElementById('cdMinutes');
+    const secondsEl = document.getElementById('cdSeconds');
+
+    function updateTimer() {
+      const now = Date.now();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  initCountdown();
   </script>
 </body>
 </html>
