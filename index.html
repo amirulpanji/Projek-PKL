@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Ninik & Sukim</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/fontSize.css" />
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/aos.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body class="cover-locked">
+
+  <!-- OPENING COVER / AMPLOP UNDANGAN -->
+  <section id="openingCover" class="opening-cover d-flex flex-column align-items-center justify-content-center">
+    <img src="assets/imgs/bouquet.png" alt="" aria-hidden="true" class="cover-bouquet cover-bouquet-left" />
+    <img src="assets/imgs/bouquet.png" alt="" aria-hidden="true" class="cover-bouquet cover-bouquet-right" />
+
+    <div class="cover-content text-center position-relative z-2">
+      <div class="envelope-stage mx-auto" id="envelopeTrigger" role="button" tabindex="0" aria-label="Open Wedding Invitation">
+        <svg class="envelope-top-flap" viewBox="0 0 330 105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 105L146 10C157 2 173 2 184 10L330 105H0Z" fill="#16274B" />
+        </svg>
+
+        <div class="envelope-back"></div>
+
+        <!-- Kartu Putih di Dalam Amplop -->
+        <div class="envelope-card text-center">
+          <p class="env-subtitle fs12 mb-1">The Wedding of</p>
+          <h2 class="env-title fs36 mb-1">Ninik & Sukim</h2>
+          <p class="env-date fs12 mb-2">07.12.2026</p>
+          <img src="assets/imgs/frame.png" alt="Ninik & Sukim" class="env-frame" />
+        </div>
+
+        <svg class="envelope-front" viewBox="0 0 330 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="flapShadow" x="-10%" y="-15%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#070E1D" flood-opacity="0.45" />
+            </filter>
+            <filter id="envelopeDrop" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#060C18" flood-opacity="0.55" />
+            </filter>
+          </defs>
+          <g filter="url(#envelopeDrop)">
+            <path d="M0 0L165 118L0 220V0Z" fill="#192C54" />
+            <path d="M330 0L165 118L330 220V0Z" fill="#182A50" />
+            <path d="M0 220L146 95C157 86 173 86 184 95L330 220H0Z" fill="#1B2F59" filter="url(#flapShadow)" />
+          </g>
+        </svg>
+      </div>
+
+      <button type="button" id="openInvitationBtn" class="btn-open-invitation fs36 mt-5">
+        Open Invitation
+      </button>
+    </div>
+  </section>
+
+  <!-- WRAPPER UTAMA TEMA NAVY -->
+  <main class="navy-theme position-relative overflow-hidden">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section text-center pt-5 pb-4 position-relative z-2">
+      <div class="container">
+        <div class="hero-frame-wrapper mx-auto mb-3" data-aos"zoom-in">
+          <img src="assets/imgs/frame.png" alt="Ninik & Sukim Frame" class="img-fluid hero-frame" />
+        </div>
+        <p class="subtitle-small fs18 mb-1" data-aos="fade-up" data-aos-delay="100">The Wedding of</p>
+        <h1 class="script-title fs60 mb-1" data-aos="fade-up" data-aos-delay="200">Ninik & Sukim</h1>
+        <p class="wedding-date fs18 mb-0" data-aos="fade-up" data-aos-delay="300">07.12.2026</p>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE SECTION -->
+    <section class="quote-section position-relative">
+      <img src="assets/imgs/leaf.png" alt="" aria-hidden="true" class="decor-leaf leaf-top-right" data-aos="fade-left"/>
+      <img src="assets/imgs/leaf.png" alt="" aria-hidden="true" class="decor-leaf leaf-bottom-left" data-aos="fade-right"/>
+
+      <div class="container position-relative z-2">
+        <div class="row justify-content-center">
+          <div class="col-11 col-md-8 col-lg-6 text-center" data-aos="fade-up">
+            <p class="quote-text fs16 mb-3">
+              Among His signs is the creation of mates from among yourselves, that you may find tranquility in them, and He has placed love and affection between your indeed, in this are signs for a people who reflect.
+            </p>
+            <p class="quote-source fs18 fw-medium mb-0">QS Ar Rum 21</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GROOM & BRIDE SECTION -->
+    <section class="couple-section position-relative z-2 py-5">
+      <div class="container">
+        <h2 class="script-heading fs44 text-center mb-5" data-aos="fade-up">Groom and Bride</h2>
+
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-4 gap-lg-5">
+          <!-- Card Pengantin Wanita -->
+          <div class="text-center" data-aos="fade-right" data-aos-delay="100">
+            <div class="playing-card couple-card bride-card mx-auto" >
+              <div class="card-suit top-left fs16">
+                <span>Q</span>
+                <span>♥</span>
+              </div>
+              <div class="couple-photo-box">
+                <img src="assets/imgs/bride.jpg" alt="Ninik Yulianti" class="bride-photo" />
+              </div>
+            </div>
+            <h3 class="script-name fs36 mt-3 mb-1">Ninik Yulianti</h3>
+            <p class="parent-text fs12 mb-0">The Daughter of Mr. Moko and Mrs Cikay</p>
+          </div>
+
+          <!-- Simbol & -->
+          <div class="text-center my-1 my-md-0 pb-md-5" data-aos="zoom-in" data-aos-delay="200">
+            <span class="script-ampersand fs36">&</span>
+          </div>
+
+          <!-- Card Pengantin Pria -->
+          <div class="text-center" data-aos="fade-left" data-aos-delay="100">
+            <div class="playing-card couple-card groom-card mx-auto">
+              <div class="couple-photo-box">
+                <img src="assets/imgs/groom.jpg" alt="Sukimin Prayogo" class="groom-photo" />
+              </div>
+              <div class="card-suit bottom-right inverted fs16">
+                <span>K</span>
+                <span>♠</span>
+              </div>
+            </div>
+            <h3 class="script-name fs36 mt-3 mb-1">Sukimin Prayogo</h3>
+            <p class="parent-text fs12 mb-0">The Son of Mr. Ojan and Mrs Helena</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HANDS & RINGS DIVIDER -->
+    <section class="hands-divider position-relative z-2 my-3">
+      <div class="hands-stage d-flex align-items-center justify-content-between">
+        <img src="assets/imgs/hand.png" alt="Left Hand" class="hand-img hand-left" data-aos="fade-right" />
+        <img src="assets/imgs/ring.png" alt="Wedding Rings" class="ring-img" data-aos="zoom-in" data-aos-delay="150" />
+        <img src="assets/imgs/hand.png" alt="Right Hand" class="hand-img hand-right" data-aos="fade-left" />
+      </div>
+    </section>
+
+    <!-- AREA EVENT + GIFT DENGAN BACKGROUND BUNGA MONOKROM -->
+    <div class="floral-backdrop-zone position-relative">
+      <img src="assets/imgs/flower.png" alt="" aria-hidden="true" class="bg-rose rose-event-left" />
+      <img src="assets/imgs/flower.png" alt="" aria-hidden="true" class="bg-rose rose-event-right" />
+      <img src="assets/imgs/flower.png" alt="" aria-hidden="true" class="bg-rose rose-gift-left" />
+
+      <!-- 5. SAVE THE DATE SECTION -->
+      <section class="event-section position-relative z-2 py-5">
+        <div class="container">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="script-heading fs44 mb-2">Save the Date!</h2>
+            <p class="section-desc fs18 mx-auto mb-0">
+              With gratitude and happiness, we would like to invite you to attend and give your blessings at our wedding which will be held on
+            </p>
+          </div>
+
+          <div class="event-cards-stage position-relative mx-auto">
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-center event-cards-row">
+              <!-- Card Akad -->
+              <div class="playing-card event-card text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-suit top-left fs16">
+                  <span>A</span>
+                  <span>♥</span>
+                </div>
+
+                <div class="event-card-body">
+                  <h3 class="event-title fs20">Akad</h3>
+                  <p class="event-date fs16 mb-0">Monday, 07 August 2026</p>
+                  <p class="event-time fs16 mb-2">09.00 - 11.00 WIB</p>
+
+                  <div class="event-icon fs20 mb-2">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2c-.4 1.2-1.5 2-2.8 2.9C7.8 5.9 7 7.1 7 8.5V10h10V8.5c0-1.4-.8-2.6-2.2-3.6C13.5 4 12.4 3.2 12 2zM4 7c-.6 0-1 .4-1 1v12h2V8c0-.6-.4-1-1-1zm16 0c-.6 0-1 .4-1 1v12h2V8c0-.6-.4-1-1-1zM7 11v9h3v-4c0-1.1.9-2 2-2s2 .9 2 2v4h3v-9H7z"/>
+                    </svg>
+                  </div>
+                  <p class="event-venue fs16 fw-medium mb-1">Masjid Dalailul Khoerot</p>
+                  <p class="event-address fs16 mb-3">
+                    Jl. Krida Mandala, Sokaraja Tengah, Kec. Sokaraja, Banyumas
+                  </p>
+
+                  <a href="https://maps.app.goo.gl/WkCkkvD31iNDKcsE6" target="_blank" rel="noopener" class="btn btn-slate fs12">
+                    View Location <i class="bi bi-geo-alt-fill ms-1"></i>
+                  </a>
+                </div>
+
+                <div class="card-suit bottom-right inverted fs16">
+                  <span>A</span>
+                  <span>♥</span>
+                </div>
+              </div>
+
+              <!-- Card Resepsi -->
+              <div class="playing-card event-card text-center" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-suit top-left fs16">
+                  <span>A</span>
+                  <span>♥</span>
+                </div>
+
+                <div class="event-card-body">
+                  <h3 class="event-title fs20">Resepsi</h3>
+                  <p class="event-date fs16 mb-0">Monday, 07 August 2026</p>
+                  <p class="event-time fs16 mb-2">01.00 - 17.00 WIB</p>
+
+                  <div class="event-icon fs20 mb-2">
+                    <i class="bi bi-building"></i>
+                  </div>
+                  <p class="event-venue fs16 fw-medium mb-1">Hotel Java Heritage</p>
+                  <p class="event-address fs16 mb-3">
+                    Jl. Dr. Angka, Sokanegara, Kec. Purwokerto Timur, Banyumas
+                  </p>
+
+                  <a href="https://maps.app.goo.gl/BP1fyh4RiVGM4Foz6" target="_blank" rel="noopener" class="btn btn-slate fs12">
+                    View Location <i class="bi bi-geo-alt-fill ms-1"></i>
+                  </a>
+                </div>
+
+                <div class="card-suit bottom-right inverted fs16">
+                  <span>A</span>
+                  <span>♠</span>
+                </div>
+              </div>
+            </div>
+
+            <img src="assets/imgs/bouquet.png" alt="Flower Bouquet" class="event-bouquet" data-aos="zoom-in" data-aos-delay="300" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SIGN OF LOVE & WINDOW SECTION -->
+      <section class="gift-section position-relative z-2 py-5 mt-3">
+        <img src="assets/imgs/bouquet.png" alt="" aria-hidden="true" class="corner-bouquet bouquet-left" />
+        <img src="assets/imgs/bouquet.png" alt="" aria-hidden="true" class="corner-bouquet bouquet-right" />
+
+        <div class="container position-relative z-2">
+          <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gift-row">
+            <!-- Kotak Sign of Love -->
+            <div class="gift-card text-center" data-aos="fade-right" data-aos-delay="100">
+              <div class="mb-2">
+                <img src="assets/imgs/pinkribbon.png" alt="Pink Ribbon" class="gift-ribbon-img" />
+              </div>
+              <h3 class="script-heading fs36 text-navy mb-2">Sign of Love</h3>
+              <p class="gift-desc fs16 mb-3">
+                Your blessings are the most meaningful gift for us. And if giving is a way to express your love, you may present your gift in a cashless manner
+              </p>
+              <button type="button" class="btn btn-slate fs12" data-bs-toggle="modal" data-bs-target="#giftModal">
+                Send Gift <i class="bi bi-gift ms-1"></i>
+              </button>
+            </div>
+
+            <!-- Jendela Antik -->
+            <div class="text-center" data-aos="fade-left" data-aos-delay="200">
+              <img src="assets/imgs/window.png" alt="Vintage Window" class="img-fluid window-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 7. GALLERY SECTION -->
+    <section class="gallery-section position-relative z-2 py-5">
+  <div class="container">
+    <h2 class="script-heading fs44 text-center mb-5" data-aos="fade-up">Our Gallery</h2>
+
+    <div class="gallery-grid-wrapper mx-auto">
+      <div class="row g-2">
+        <!-- Kolom Kiri (380 + 8 + 180 + 8 + 180 = 756px) -->
+        <div class="col-6 d-flex flex-column gap-2">
+          <div class="gallery-item gallery-tall" data-aos="flip-left" data-aos-delay="100">
+            <img src="assets/imgs/bride_closeup.jpg" alt="Bride Closeup" />
+          </div>
+          <div class="gallery-item gallery-wide" data-aos="flip-up" data-aos-delay="150">
+            <img src="assets/imgs/prewed.jpg" alt="Prewedding" />
+          </div>
+          <div class="gallery-item gallery-wide" data-aos="flip-up" data-aos-delay="200">
+            <img src="assets/imgs/ring_gallery.jpg" alt="Wedding Rings" />
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (380 + 8 + 368 = 756px) -->
+        <div class="col-6 d-flex flex-column gap-2">
+          <div class="gallery-item gallery-tall" data-aos="flip-right" data-aos-delay="200">
+            <img src="assets/imgs/groom_closeup.jpg" alt="Groom Closeup" />
+          </div>
+          <div class="gallery-item gallery-bottom-tall" data-aos="flip-right" data-aos-delay="250">
+            <img src="assets/imgs/holding_hands.jpg" alt="Holding Hands" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- 8. WISHES & RSVP SECTION -->
+  <section class="rsvp-section position-relative overflow-hidden">
+    <div class="container position-relative z-3">
+      <div class="birds-divider text-center mb-2" aria-hidden="true">
+        <svg width="260" height="36" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 18C14 13 18 13 21 17C24 13 28 13 32 18" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M48 10C51 6 55 6 57 9C60 6 63 6 66 10" stroke="#6C778D" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M88 22C92 17 96 17 99 21C102 17 106 17 110 22" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M132 12C136 7 140 7 143 11C146 7 150 7 154 12" stroke="#6C778D" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M178 20C181 16 185 16 187 19C190 16 193 16 196 20" stroke="#6C778D" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M218 11C222 6 226 6 229 10C232 6 236 6 240 11" stroke="#6C778D" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="script-heading fs44 text-navy mb-2">Wishes & RSVP</h2>
+        <p class="section-desc fs18 text-navy mx-auto mb-0">
+          Help us prepare for this special occasion by confirming your attendance. And please, don't forget to leave a few words of well-wishes and prayers as we embark on this new journey together!
+        </p>
+      </div>
+
+      <div class="rsvp-box-wrapper mx-auto mb-2">
+        <div class="gift-box-bg" aria-hidden="true">
+          <div class="ribbon-vertical"></div>
+          <div class="ribbon-horizontal"></div>
+        </div>
+
+        <div class="rsvp-card">
+          <form id="rsvpForm">
+            <div class="mb-2">
+              <input type="text" class="form-control fs16" placeholder="Type your name" required />
+            </div>
+            <div class="mb-2">
+              <input type="tel" class="form-control fs16" placeholder="Type your phone number" required />
+            </div>
+            <div class="mb-2">
+              <select class="form-select fs16" aria-label="Guest count">
+                <option value="1" selected>1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="0">Unable to Attend</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control fs16" rows="4" placeholder="Type your wishes" required></textarea>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-slate fs12 px-4">
+                Send <i class="bi bi-send ms-1"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="clouds-footer" aria-hidden="true">
+      <img src="assets/imgs/cloud.png" alt="" />
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer text-center py-4 position-relative z-3">
+    <div class="container">
+      <p class="footer-love fs18 mb-2">Made with Love</p>
+      <div class="social-links fs16 d-flex justify-content-center gap-3 mb-2">
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="Website"><i class="bi bi-globe"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+      <p class="copyright fs12 mb-0">© 2026 Adudu Studio. All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- MODAL CASHLESS GIFT (BANK MANDIRI) -->
+  <div class="modal fade" id="giftModal" tabindex="-1" aria-labelledby="giftModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-3">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title w-100 script-heading text-navy fs28" id="giftModalLabel">Wedding Gift</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fs16 text-muted mb-3">Silakan transfer ke rekening berikut:</p>
+          <div class="p-3 bg-light rounded border mb-2">
+            <img src="assets/imgs/mandiri.webp" alt="Bank Mandiri" class="bank-logo mb-2" />
+            <p class="mb-1 fs20 font-monospace text-navy fw-semibold">1234567890</p>
+            <p class="fs16 text-muted mb-3">a.n. Ninik Yulianti</p>
+            <button type="button" class="btn btn-slate fs12" onclick="navigator.clipboard.writeText('1234567890')">
+              Copy Account Number
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO BACKGROUND & TOMBOL MUTE -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/Payung Teduh - Akad.mp3" type="audio/mpeg" />
+  </audio>
+  <button type="button" id="musicToggleBtn" class="btn-music-float fs18 d-none" aria-label="Mute atau Unmute Musik">
+    <i class="bi bi-volume-up-fill" id="musicIcon"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  const openingCover = document.getElementById('openingCover');
+  const openBtn = document.getElementById('openInvitationBtn');
+  const envelopeTrigger = document.getElementById('envelopeTrigger');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const musicIcon = document.getElementById('musicIcon');
+
+  // Inisialisasi Animate On Scroll
+  function initScrollAnimations() {
+    const aosElements = document.querySelectorAll('[data-aos]');
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('aos-animate');
+            obs.unobserve(entry.target); // Animasi berjalan sekali saat muncul
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    aosElements.forEach((el) => observer.observe(el));
+  }
+
+  function openInvitation() {
+    openingCover.classList.add('is-opened');
+    document.body.classList.remove('cover-locked');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Jalankan AOS setelah amplop mulai terbuka
+    setTimeout(initScrollAnimations, 250);
+
+    musicToggleBtn.classList.remove('d-none');
+    bgMusic.play().catch((err) => {
+      console.warn('Autoplay diblokir browser:', err);
+    });
+
+    setTimeout(() => {
+      openingCover.style.display = 'none';
+    }, 950);
+  }
+
+  musicToggleBtn.addEventListener('click', () => {
+    bgMusic.muted = !bgMusic.muted;
+    if (bgMusic.muted) {
+      musicIcon.classList.replace('bi-volume-up-fill', 'bi-volume-mute-fill');
+      musicToggleBtn.classList.add('is-muted');
+    } else {
+      musicIcon.classList.replace('bi-volume-mute-fill', 'bi-volume-up-fill');
+      musicToggleBtn.classList.remove('is-muted');
+    }
+  });
+
+  openBtn.addEventListener('click', openInvitation);
+  envelopeTrigger.addEventListener('click', openInvitation);
+  envelopeTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openInvitation();
+    }
+  });
+  </script>
+</body>
+</html>

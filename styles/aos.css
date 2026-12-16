@@ -1,0 +1,70 @@
+/* =========================================
+   1. ANIMATE ON SCROLL (SCROLL REVEAL)
+   ========================================= */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, translate, scale, transform;
+  transition-duration: 0.85s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate, scale, transform;
+}
+
+[data-aos="fade-up"] {
+  translate: 0 28px;
+}
+
+[data-aos="fade-down"] {
+  translate: 0 -28px;
+}
+
+[data-aos="fade-left"] {
+  translate: 32px 0;
+}
+
+[data-aos="fade-right"] {
+  translate: -32px 0;
+}
+
+[data-aos="zoom-in"] {
+  scale: 0.92;
+}
+
+[data-aos="fade-in"] {
+  translate: 0 0;
+}
+
+/* Variasi Animasi Flip 3D */
+[data-aos="flip-left"] {
+  transform: perspective(1000px) rotateY(-90deg);
+}
+
+[data-aos="flip-right"] {
+  transform: perspective(1000px) rotateY(90deg);
+}
+
+[data-aos="flip-up"] {
+  transform: perspective(1000px) rotateX(-90deg);
+}
+
+[data-aos="flip-down"] {
+  transform: perspective(1000px) rotateX(90deg);
+}
+
+/* State Aktif saat Elemen Terlihat */
+[data-aos].aos-animate {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+[data-aos^="flip-"].aos-animate {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+}
+
+/* Variasi Delay */
+[data-aos-delay="100"] { transition-delay: 0.1s; }
+[data-aos-delay="150"] { transition-delay: 0.15s; }
+[data-aos-delay="200"] { transition-delay: 0.2s; }
+[data-aos-delay="250"] { transition-delay: 0.25s; }
+[data-aos-delay="300"] { transition-delay: 0.3s; }
+[data-aos-delay="400"] { transition-delay: 0.4s; }

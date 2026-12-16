@@ -1,0 +1,100 @@
+.fs12 {
+  font-size: 12px;
+}
+.fs16 {
+  font-size: 16px;
+}
+.fs18 {
+  font-size: 18px;
+}
+.fs20 {
+  font-size: 20px;
+}
+.fs24 {
+  font-size: 24px;
+}
+.fs28 {
+  font-size: 28px;
+}
+.fs32 {
+  font-size: 32px;
+}
+.fs36 {
+  font-size: 36px;
+}
+.fs44 {
+  font-size: 44px;
+}
+.fs48 {
+  font-size: 48px;
+}
+.fs60 {
+  font-size: 60px;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
+.fw-medium {
+  font-weight: 500;
+}
+
+.fw-normal {
+  font-weight: 400;
+}
+
+@media (max-width: 375.98px) {
+  .fs12 {
+    font-size: 12px;
+  }
+  .fs16 {
+    font-size: 14px;
+  }
+  .fs18 {
+    font-size: 15px;
+  }
+  .fs20 {
+    font-size: 16px;
+  }
+  .fs24 {
+    font-size: 18px;
+  }
+  .fs28 {
+    font-size: 20px;
+  }
+  .fs36 {
+    font-size: 26px;
+  }
+  .fs44 {
+    font-size: 32px;
+  }
+  .fs48 {
+    font-size: 34px;
+  }
+  .fs60 {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 575.98px) {
+  .fs36 {
+    font-size: 30px;
+  }
+  .fs44 {
+    font-size: 36px;
+  }
+  .fs60 {
+    font-size: 46px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .fs48 {
+    font-size: 60px;
+  }
+}

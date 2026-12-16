@@ -1,0 +1,43 @@
+@media (max-width: 767.98px) {
+  .decor-leaf {
+    width: 150px;
+  }
+
+  .event-cards-row {
+    gap: 130px;
+  }
+  .event-bouquet {
+    position: static;
+    transform: none;
+    margin: 18px auto 0;
+    display: block;
+    width: 110px;
+  }
+
+  .corner-bouquet {
+    width: 115px;
+    bottom: -10px;
+  }
+
+  .gift-row {
+    gap: 100px;
+  }
+
+  .gallery-tall {
+    height: 260px;
+  }
+
+  .gallery-wide {
+    height: 122px;
+  }
+
+  .gallery-bottom-tall {
+    height: 252px;
+  }
+
+  .clouds-footer img {
+    height: 310px;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
