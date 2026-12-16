@@ -1,57 +1,121 @@
+/* =========================================
+   MOBILE LAYOUT POLISH (<= 767.98px)
+   ========================================= */
 @media (max-width: 767.98px) {
+  /* 1. Rapatkan jarak vertikal kartu Akad & Resepsi */
   .quote-section {
-    padding: 95px 0;
+    padding: 78px 0 !important;
   }
 
+  .quote-section .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .quote-section p:first-of-type {
+    max-width: 305px !important;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+  }
+
+  /* Perkecil sedikit & tarik lebih ke luar sudut layar */
   .decor-leaf {
-    width: 72px;
+    width: 56px !important;
+    z-index: 1;
   }
 
   .leaf-top-right {
-    top: -18px;
-    right: -12px;
+    top: 6px !important;
+    right: -16px !important;
   }
 
   .leaf-bottom-left {
-    bottom: -18px;
-    left: -12px;
+    bottom: 6px !important;
+    left: -16px !important;
   }
-
   .event-cards-row {
-    gap: 130px;
+    gap: 24px !important;
   }
+
+  .event-card {
+    margin-bottom: 0 !important;
+  }
+
+  /* Posisikan buket tepat di bawah kartu Resepsi tanpa jarak kosong berlebih */
   .event-bouquet {
-    position: static;
-    transform: none;
-    margin: 18px auto 0;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 115px !important;
+    margin: 24px auto 0 !important;
     display: block;
-    width: 110px;
   }
 
+  /* 2. Tarik masuk buket sudut di samping jendela agar tidak terpotong tepi layar */
   .corner-bouquet {
-    width: 115px;
-    bottom: -10px;
+    width: 125px !important;
+    bottom: -10px !important;
   }
 
-  .gift-row {
-    gap: 100px;
+  .bouquet-left {
+    left: -20px !important;
   }
 
-  .gallery-tall {
-    height: 260px;
+  .bouquet-right {
+    right: -20px !important;
   }
 
-  .gallery-wide {
-    height: 122px;
+  /* 3. Perbesar tangan agar menjangkau lebih dekat ke cincin */
+  .hand-img {
+    width: 44% !important;
+    max-width: 210px;
   }
 
-  .gallery-bottom-tall {
-    height: 252px;
+  .hand-left {
+    margin-left: -18px !important;
   }
 
-  .clouds-footer img {
-    height: 310px;
-    object-fit: cover;
-    object-position: center 25%;
+  .hand-right {
+    margin-right: -18px !important;
+  }
+
+  .rsvp-section {
+    padding-top: 48px !important;
+    padding-bottom: 24px !important;
+  }
+
+  /* 2. Proporsikan kartu RSVP & kotak kado navy agar aman di layar HP kecil dan tidak menabrak judul di bawahnya */
+  .rsvp-box-wrapper {
+    max-width: 305px !important;
+    margin-bottom: 44px !important;
+  }
+
+  .rsvp-card {
+    padding: 20px 16px !important;
+  }
+
+  .gift-box-bg {
+    inset: -10px !important;
+    transform: rotate(-6deg) !important;
+  }
+
+  /* 3. Sejajarkan lebar slider ucapan dengan lebar kotak kado di atasnya */
+  .wishes-wall-wrapper {
+    max-width: 335px !important;
+    margin-top: 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .wish-slide {
+    padding: 14px 16px !important;
+  }
+
+  .wish-body-box {
+    padding: 10px 12px !important;
+    margin-top: 8px !important;
   }
 }
