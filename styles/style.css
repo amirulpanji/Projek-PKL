@@ -590,13 +590,13 @@ body.cover-locked {
 }
 
 .bouquet-left {
-  left: -112px;
+  left: -132px;
   transform: rotate(35deg);
   animation: windSway 5s ease-in-out infinite;
 }
 
 .bouquet-right {
-  right: -112px;
+  right: -132px;
   transform: scaleX(-1) rotate(35deg);
   animation: windSwayReverse 5.5s ease-in-out infinite;
 }

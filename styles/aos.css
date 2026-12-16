@@ -3,7 +3,7 @@
    ========================================= */
 [data-aos] {
   opacity: 0;
-  transition-property: opacity, translate, scale;
+  transition-property: opacity, translate, scale, transform;
   transition-duration: 0.85s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, translate, scale, transform;
