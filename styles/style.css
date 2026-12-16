@@ -754,7 +754,11 @@ body.cover-locked {
   width: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  padding: 4px 2px;
+  padding: 18px 20px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15, 29, 58, 0.08);
+  backdrop-filter: blur(6px);
 }
 
 /* Track Horizontal Scroll Snap (Tanpa Scrollbar Kasar) */
@@ -792,7 +796,7 @@ body.cover-locked {
 }
 
 .wish-badge {
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -809,11 +813,11 @@ body.cover-locked {
 }
 
 .wish-body-box {
-  background-color: rgba(255, 255, 255, 0.85);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-top: 6px;
-  box-shadow: 0 6px 16px rgba(15, 29, 58, 0.08);
+  background-color: rgba(15, 29, 58, 0.035);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  box-shadow: none;
 }
 
 .wish-message {
