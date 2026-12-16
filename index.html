@@ -1063,18 +1063,27 @@
     });
 
     // 2. Feedback Interaktif Tombol Musik Latar
+    // 2. Feedback Interaktif Tombol Musik Latar (Deteksi Mute & Pause)
     const musicBtn = document.getElementById('musicToggleBtn') || document.querySelector('.music-btn, .btn-music');
     const bgAudio = document.getElementById('bgMusic') || document.querySelector('audio');
 
     if (musicBtn && bgAudio) {
       musicBtn.addEventListener('click', function () {
         setTimeout(() => {
-          if (bgAudio.paused) {
-            showWeddingToast('Musik latar dijeda', 'bi-volume-mute-fill');
+          const isMutedOrPaused =
+            bgAudio.paused ||
+            bgAudio.muted ||
+            bgAudio.volume === 0 ||
+            musicBtn.classList.contains('muted') ||
+            musicBtn.classList.contains('is-muted') ||
+            Boolean(musicBtn.querySelector('.bi-volume-mute, .bi-volume-mute-fill, .bi-volume-off, .bi-volume-off-fill'));
+
+          if (isMutedOrPaused) {
+            showWeddingToast('Musik latar dimatikan', 'bi-volume-mute-fill');
           } else {
             showWeddingToast('Musik latar diputar', 'bi-music-note-beamed');
           }
-        }, 60);
+        }, 80);
       });
     }
 
