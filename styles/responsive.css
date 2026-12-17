@@ -6,7 +6,7 @@
   .navy-theme::before {
     background-size: 260px auto;
   }
-  
+
   .quote-section {
     padding: 78px 0 !important;
   }
@@ -71,6 +71,33 @@
 
   .bouquet-right {
     right: -20px !important;
+  }
+
+  .rose-event-left ,
+  .rose-event-right {
+    display: block !important;
+    visibility: visible !important;
+    width: 680px !important;
+    height: auto !important;
+    opacity: 0.7 !important; /* Naikkan/turunkan sesuai selera agar lebih jelas */
+    z-index: 1 !important; /* Di atas motif batik, tetap di belakang card & teks */
+    pointer-events: none;
+  }
+
+  /* Bunga kiri: mengapit samping kiri card Akad */
+  .rose-event-left {
+    top: 300px !important;
+    bottom: auto !important;
+    left: -72px !important;
+    transform: scaleX(-1) rotate(3deg);
+  }
+
+  /* Bunga kanan: mengapit samping kanan card Resepsi */
+  .rose-event-right {
+    top: auto !important;
+    bottom: 60px !important;
+    right: -72px !important;
+    transform: rotate(3deg);
   }
 
   /* 3. Perbesar tangan agar menjangkau lebih dekat ke cincin */
