@@ -18,6 +18,10 @@
     right: -115px;
   }
 
+  .opening-cover::before {
+    background-size: 190px auto;
+  }
+
   .navy-theme::before {
     background-size: 260px auto;
   }
