@@ -125,25 +125,26 @@ body.cover-locked {
 /* Buket Bunga Sudut Bawah */
 .cover-bouquet {
   position: absolute;
-  bottom: -28px;
-  width: 240px;
-  max-width: 38vw;
-  opacity: 0.45;
-  pointer-events: none;
+  width: 520px;
+  height: auto;
+  opacity: 0.7;
   z-index: 1;
-  transform-origin: bottom center;
+  filter: grayscale(100%) brightness(0.65) contrast(1.05);
+  pointer-events: none;
 }
 
 .cover-bouquet-left {
-  left: -35px;
-  transform: rotate(34deg);
-  animation: windSway 5s ease-in-out infinite;
+  bottom: -60px;
+  left: -170px;
+  transform: scaleX(-1) rotate(3deg);
+  animation: roseBreathe 8s ease-in-out infinite;
 }
 
 .cover-bouquet-right {
-  right: -35px;
-  transform: scaleX(-1) rotate(34deg);
-  animation: windSwayReverse 5.5s ease-in-out infinite;
+  bottom: -60px;
+  right: -170px;
+  transform: rotate(3deg);
+  animation: roseBreathe 9s ease-in-out infinite reverse;
 }
 
 /* Kontainer Amplop */

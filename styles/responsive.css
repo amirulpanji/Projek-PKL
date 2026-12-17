@@ -3,6 +3,21 @@
    ========================================= */
 @media (max-width: 767.98px) {
 
+  .cover-bouquet {
+    width: 280px;
+    opacity: 0.6;
+  }
+
+  .cover-bouquet-left {
+    bottom: -20px;
+    left: -115px;
+  }
+
+  .cover-bouquet-right {
+    bottom: -20px;
+    right: -115px;
+  }
+
   .navy-theme::before {
     background-size: 260px auto;
   }
