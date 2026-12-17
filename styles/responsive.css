@@ -133,19 +133,37 @@
     font-size: 2rem;
   }
 
-  .love-story-carousel {
-    max-width: 100%;
-    margin-left: -12px; /* Menembus padding .container Bootstrap agar peek sampai tepi layar */
-    margin-right: -12px;
-  }
-
   .love-story-track {
-    padding-inline: max(16px, calc((100% - var(--story-card-w)) / 2));
-    scroll-padding-inline: max(16px, calc((100% - var(--story-card-w)) / 2));
+    margin-bottom: 34px;
+    --out-x: 102%;
   }
 
-  .love-card {
-    scroll-snap-align: center;
+  .love-card[data-pos="0"] {
+    --tx: -12px;
+    --ty: 0px;
+    --rot: 0deg;
+    --sc: 1;
+  }
+
+  .love-card[data-pos="1"] {
+    --tx: 8px;
+    --ty: 6px;
+    --rot: 2.5deg;
+    --sc: 0.95;
+  }
+
+  .love-card[data-pos="2"] {
+    --tx: 22px;
+    --ty: 12px;
+    --rot: 5deg;
+    --sc: 0.9;
+  }
+
+  .love-card[data-pos="3"] {
+    --tx: 34px;
+    --ty: 18px;
+    --rot: 7deg;
+    --sc: 0.85;
   }
 
   .rsvp-section {

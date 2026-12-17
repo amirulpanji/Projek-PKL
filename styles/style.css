@@ -628,67 +628,173 @@ body.cover-locked {
   font-family: ButlerRoman, serif;
 }
 
-/* Lebar 860px menampilkan 3 card utuh (816px) + sedikit peek card ke-4 di kanan */
 .love-story-carousel {
   position: relative;
-  max-width: 860px;
+  max-width: 440px;
   margin: 0 auto;
+  padding: 20px 0 12px;
 }
 
+/* Area tumpukan kartu */
 .love-story-track {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: var(--story-card-gap);
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scroll-padding-inline: 16px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 16px 16px 26px;
-  cursor: grab;
-}
-
-.love-story-track::-webkit-scrollbar {
-  display: none;
-}
-
-.love-story-track.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
-}
-
-/* Card putih solid ukuran presisi mengikuti card acara & pengantin */
-.love-card {
-  flex: 0 0 var(--story-card-w);
+  position: relative;
   width: var(--story-card-w);
   height: var(--story-card-h);
+  margin: 0 auto 38px;
+  perspective: 1000px;
+  touch-action: pan-y; /* Scroll halaman vertikal di HP tetap lancar */
+  user-select: none;
+  cursor: grab;
+  --out-x: 112%; /* Jarak lemparan kartu saat shuffle di desktop */
+}
+
+.love-story-track:active {
+  cursor: grabbing;
+}
+
+/* Kartu bertumpuk absolute dengan border halus agar batas antar kartu putih jelas */
+.love-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   box-sizing: border-box;
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
+  border: 1px solid rgba(15, 29, 58, 0.14);
   border-radius: 14px;
   padding: 40px 24px;
   text-align: center;
   color: var(--navy-bg, #0f1d3a);
   font-family: ButlerRoman, serif;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-  scroll-snap-align: start;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  /* Default (posisi belakang / kartu ke-5 dst.) */
+  --tx: 64px;
+  --ty: 24px;
+  --rot: 10deg;
+  --sc: 0.85;
+  --op: 0;
+  z-index: 0;
+  opacity: var(--op);
+  pointer-events: none;
+  transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(var(--sc));
+  transform-origin: center center;
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.3s ease;
+  will-change: transform, opacity;
 }
 
-.love-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+/* Posisi tumpukan mengintip ke kanan */
+.love-card[data-pos="0"] {
+  --tx: -16px;
+  --ty: 0px;
+  --rot: -1deg;
+  --sc: 1;
+  --op: 1;
+  z-index: 4;
+  pointer-events: auto;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+}
+
+.love-card[data-pos="0"]:hover {
+  --ty: -5px;
+}
+
+.love-card[data-pos="1"] {
+  --tx: 16px;
+  --ty: 8px;
+  --rot: 3.5deg;
+  --sc: 0.96;
+  --op: 0.96;
+  z-index: 3;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.love-card[data-pos="2"] {
+  --tx: 40px;
+  --ty: 16px;
+  --rot: 7deg;
+  --sc: 0.92;
+  --op: 0.86;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.love-card[data-pos="3"] {
+  --tx: 58px;
+  --ty: 24px;
+  --rot: 10deg;
+  --sc: 0.88;
+  --op: 0.7;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Animasi Shuffle: kartu depan flick keluar ke kanan lalu selip ke belakang */
+.love-card.is-shuffle-out {
+  transition: none !important;
+  animation: shuffleOutNext 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animasi Shuffle: kartu belakang ditarik lewat kiri lalu mendarat di depan */
+.love-card.is-shuffle-in {
+  transition: none !important;
+  animation: shuffleInPrev 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes shuffleOutNext {
+  0% {
+    transform: translate3d(var(--from-tx, -16px), var(--from-ty, 0px), 0) rotate(var(--from-rot, -1deg)) scale(var(--from-sc, 1));
+    opacity: var(--from-op, 1);
+    z-index: 10;
+  }
+  46% {
+    transform: translate3d(var(--out-x), -18px, 0) rotate(12deg) scale(0.95);
+    opacity: 1;
+    z-index: 10;
+  }
+  50% {
+    transform: translate3d(calc(var(--out-x) * 0.96), -14px, 0) rotate(11deg) scale(0.94);
+    opacity: 1;
+    z-index: 0;
+  }
+  100% {
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(var(--sc));
+    opacity: var(--op);
+    z-index: 0;
+  }
+}
+
+@keyframes shuffleInPrev {
+  0% {
+    transform: translate3d(var(--from-tx, 58px), var(--from-ty, 24px), 0) rotate(var(--from-rot, 10deg)) scale(var(--from-sc, 0.88));
+    opacity: var(--from-op, 0.7);
+    z-index: 0;
+  }
+  46% {
+    transform: translate3d(calc(var(--out-x) * -0.92), -18px, 0) rotate(-12deg) scale(0.95);
+    opacity: 1;
+    z-index: 0;
+  }
+  50% {
+    transform: translate3d(calc(var(--out-x) * -0.88), -14px, 0) rotate(-11deg) scale(0.96);
+    opacity: 1;
+    z-index: 10;
+  }
+  100% {
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(var(--sc));
+    opacity: var(--op);
+    z-index: 10;
+  }
 }
 
 /* Sudut angka + lambang hati monokrom */
@@ -727,7 +833,7 @@ body.cover-locked {
   line-height: 1;
 }
 
-/* Isi card */
+/* Isi kartu */
 .love-heading {
   font-size: 1.28rem;
   font-weight: 500;
@@ -739,7 +845,7 @@ body.cover-locked {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 6px;
-  background-color: #637391; /* Selaras dengan tombol View Location */
+  background-color: #637391;
   color: #ffffff;
   letter-spacing: 0.4px;
 }
@@ -763,7 +869,12 @@ body.cover-locked {
   border: 1px solid rgba(15, 29, 58, 0.12);
 }
 
-/* Tombol navigasi & dots selaras dengan slider Wishes Wall */
+/* Kontrol navigasi di atas layer kartu */
+.love-story-controls {
+  position: relative;
+  z-index: 6;
+}
+
 .love-nav-btn {
   width: 34px;
   height: 34px;

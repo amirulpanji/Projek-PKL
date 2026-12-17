@@ -7,109 +7,146 @@
     if (!track) return;
 
     const cards = Array.from(track.querySelectorAll('.love-card'));
-    if (!cards.length) return;
+    const total = cards.length;
+    if (!total) return;
 
-    function getStep() {
-      const style = window.getComputedStyle(track);
-      const gap = parseFloat(style.columnGap || style.gap) || 24;
-      return cards[0].offsetWidth + gap;
-    }
-
-    function getMaxScroll() {
-      return Math.max(0, track.scrollWidth - track.clientWidth);
-    }
-
-    function getPageCount() {
-      const maxScroll = getMaxScroll();
-      if (maxScroll <= 4) return 1;
-      return Math.max(2, Math.round(maxScroll / getStep()) + 1);
-    }
-
-    function getCurrentPage() {
-      const maxScroll = getMaxScroll();
-      const pageCount = getPageCount();
-      if (pageCount <= 1 || maxScroll <= 4) return 0;
-      if (track.scrollLeft >= maxScroll - 4) return pageCount - 1;
-      return Math.min(pageCount - 1, Math.max(0, Math.round(track.scrollLeft / getStep())));
-    }
-
-    function goToPage(pageIndex) {
-      const pageCount = getPageCount();
-      const maxScroll = getMaxScroll();
-      const safePage = (pageIndex + pageCount) % pageCount;
-      const targetLeft = safePage === pageCount - 1 ? maxScroll : Math.min(safePage * getStep(), maxScroll);
-
-      track.scrollTo({
-        left: targetLeft,
-        behavior: 'smooth'
-      });
-    }
+    let activeIndex = 0;
+    let isAnimating = false;
+    let didSwipe = false;
 
     function updateDots() {
       if (!dotsWrap) return;
-      const activePage = getCurrentPage();
       dotsWrap.querySelectorAll('.love-dot-btn').forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === activePage);
+        dot.classList.toggle('active', idx === activeIndex);
       });
+    }
+
+    function applyPositions() {
+      cards.forEach((card, idx) => {
+        const pos = (idx - activeIndex + total) % total;
+        card.dataset.pos = String(pos);
+        card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      });
+      updateDots();
     }
 
     function renderDots() {
       if (!dotsWrap) return;
-      const pageCount = getPageCount();
-
-      dotsWrap.innerHTML = Array.from({ length: pageCount }, (_, idx) =>
-        `<button type="button" class="love-dot-btn ${idx === 0 ? 'active' : ''}" data-page="${idx}" aria-label="Slide cerita ${idx + 1}"></button>`
-      ).join('');
+      dotsWrap.innerHTML = cards
+        .map(
+          (_, idx) =>
+            `<button type="button" class="love-dot-btn ${idx === activeIndex ? 'active' : ''}" data-index="${idx}" aria-label="Slide cerita ${idx + 1}"></button>`
+        )
+        .join('');
 
       dotsWrap.querySelectorAll('.love-dot-btn').forEach((dot) => {
-        dot.addEventListener('click', () => goToPage(Number(dot.dataset.page)));
+        dot.addEventListener('click', () => goTo(Number(dot.dataset.index)));
       });
-
-      const controls = track.parentElement.querySelector('.love-story-controls');
-      if (controls) {
-        controls.style.display = pageCount <= 1 ? 'none' : '';
-      }
-
-      updateDots();
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => goToPage(getCurrentPage() - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToPage(getCurrentPage() + 1));
+    function saveFromVars(card) {
+      const cs = window.getComputedStyle(card);
+      card.style.setProperty('--from-tx', cs.getPropertyValue('--tx').trim() || '0px');
+      card.style.setProperty('--from-ty', cs.getPropertyValue('--ty').trim() || '0px');
+      card.style.setProperty('--from-rot', cs.getPropertyValue('--rot').trim() || '0deg');
+      card.style.setProperty('--from-sc', cs.getPropertyValue('--sc').trim() || '1');
+      card.style.setProperty('--from-op', cs.opacity || '1');
+    }
 
-    track.addEventListener('scroll', updateDots, { passive: true });
-    window.addEventListener('resize', renderDots);
+    function shuffleTo(targetIndex, direction) {
+      if (isAnimating || total <= 1 || targetIndex === activeIndex) return;
+      isAnimating = true;
 
-    // Drag-to-scroll khusus mouse di desktop (touch mobile tetap native swipe)
-    let isDragging = false;
+      const safeTarget = (targetIndex + total) % total;
+      const oldFront = cards[activeIndex];
+      const newFront = cards[safeTarget];
+      const animCard = direction === 'prev' ? newFront : oldFront;
+      const animClass = direction === 'prev' ? 'is-shuffle-in' : 'is-shuffle-out';
+
+      animCard.classList.remove('is-shuffle-out', 'is-shuffle-in');
+      saveFromVars(animCard);
+
+      activeIndex = safeTarget;
+      applyPositions();
+      animCard.classList.add(animClass);
+
+      let done = false;
+      function cleanup(e) {
+        if (e && e.target !== animCard) return;
+        if (done) return;
+        done = true;
+        clearTimeout(fallbackTimer);
+        animCard.removeEventListener('animationend', cleanup);
+        animCard.classList.remove(animClass);
+        isAnimating = false;
+      }
+
+      const fallbackTimer = setTimeout(cleanup, 680);
+      animCard.addEventListener('animationend', cleanup);
+    }
+
+    function goNext() {
+      shuffleTo(activeIndex + 1, 'next');
+    }
+
+    function goPrev() {
+      shuffleTo(activeIndex - 1, 'prev');
+    }
+
+    function goTo(index) {
+      if (index === activeIndex) return;
+      const prevIdx = (activeIndex - 1 + total) % total;
+      shuffleTo(index, index === prevIdx ? 'prev' : 'next');
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', goPrev);
+    if (nextBtn) nextBtn.addEventListener('click', goNext);
+
+    // Klik kartu yang mengintip di belakang untuk langsung maju ke kartu tersebut
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (didSwipe) {
+          didSwipe = false;
+          return;
+        }
+        if (idx === activeIndex) {
+          goNext();
+        } else {
+          goTo(idx);
+        }
+      });
+    });
+
+    // Gesture swipe kiri/kanan (mobile touch & drag mouse desktop)
     let startX = 0;
-    let startScrollLeft = 0;
+    let startY = 0;
+    let isPointerDown = false;
 
     track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      isDragging = true;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isPointerDown = true;
+      didSwipe = false;
       startX = e.clientX;
-      startScrollLeft = track.scrollLeft;
-      track.classList.add('is-dragging');
-      track.setPointerCapture(e.pointerId);
+      startY = e.clientY;
     });
 
-    track.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      track.scrollLeft = startScrollLeft - (e.clientX - startX);
-    });
+    track.addEventListener('pointerup', (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
 
-    function stopDrag(e) {
-      if (!isDragging) return;
-      isDragging = false;
-      track.classList.remove('is-dragging');
-      if (e && e.pointerId !== undefined && track.hasPointerCapture(e.pointerId)) {
-        track.releasePointerCapture(e.pointerId);
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        didSwipe = true;
+        if (dx < 0) goNext();
+        else goPrev();
       }
-    }
+    });
 
-    track.addEventListener('pointerup', stopDrag);
-    track.addEventListener('pointercancel', stopDrag);
-    track.addEventListener('pointerleave', stopDrag);
+    track.addEventListener('pointercancel', () => {
+      isPointerDown = false;
+    });
 
     renderDots();
+    applyPositions();
   })();
