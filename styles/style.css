@@ -44,12 +44,20 @@ body {
 
 /* Latar belakang navy dengan tekstur bintik halus */
 .navy-theme {
-  background-color: var(--navy-bg);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
-    radial-gradient(rgba(4, 9, 20, 0.35) 1px, transparent 0);
-  background-size: 34px 34px;
-  background-position: 0 0, 17px 17px;
+  isolation: isolate;
+}
+
+.navy-theme::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/imgs/batik.jpg");
+  background-repeat: repeat;
+  background-size: 400px auto;
+  background-position: center top;
+  opacity: 0.1; /* Atur transparansi: 0.06 tipis banget, 0.15 lebih tegas */
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Tipografi */
@@ -463,25 +471,25 @@ body.cover-locked {
 /* 5. Background Bunga Monokrom & Card Acara (Akad & Resepsi) */
 .bg-rose {
   position: absolute;
-  width: 340px;
+  width: 600px;
   max-width: 42vw;
   pointer-events: none;
   z-index: 1;
   filter: grayscale(100%) brightness(0.65) contrast(1.05);
-  opacity: 0.28;
+  opacity: 0.5;
 }
 
 .rose-event-left {
   top: 190px;
-  left: -70px;
-  transform: rotate(18deg);
+  left: -164px;
+  transform: scaleX(-1)rotate(3deg);
   animation: roseBreathe 8s ease-in-out infinite;
 }
 
 .rose-event-right {
   top: 190px;
-  right: -70px;
-  transform: scaleX(-1) rotate(18deg);
+  right: -164px;
+  transform: rotate(3deg);
   animation: roseBreathe 9s ease-in-out infinite reverse;
 }
 

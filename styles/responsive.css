@@ -2,7 +2,11 @@
    MOBILE LAYOUT POLISH (<= 767.98px)
    ========================================= */
 @media (max-width: 767.98px) {
-  /* 1. Rapatkan jarak vertikal kartu Akad & Resepsi */
+
+  .navy-theme::before {
+    background-size: 260px auto;
+  }
+  
   .quote-section {
     padding: 78px 0 !important;
   }
