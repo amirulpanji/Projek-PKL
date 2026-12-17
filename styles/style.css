@@ -30,6 +30,9 @@
   --slate-btn-hover: #526183;
   --font-script: 'ClassiqueScript', cursive;
   --font-serif: 'ButlerRoman', serif;
+  --story-card-w: 256px;
+  --story-card-h: 365px;
+  --story-card-gap: 24px;
 }
 
 html,
@@ -605,6 +608,219 @@ body.cover-locked {
 .btn-outline-slate:hover {
   background-color: var(--slate-btn);
   color: #ffffff;
+}
+
+.love-story-section {
+  background: transparent; /* Motif batik dari .navy-theme::before tetap tembus */
+}
+
+.love-story-title {
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.love-story-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: ButlerRoman, serif;
+}
+
+/* Lebar 860px menampilkan 3 card utuh (816px) + sedikit peek card ke-4 di kanan */
+.love-story-carousel {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.love-story-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: var(--story-card-gap);
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 16px 16px 26px;
+  cursor: grab;
+}
+
+.love-story-track::-webkit-scrollbar {
+  display: none;
+}
+
+.love-story-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+/* Card putih solid ukuran presisi mengikuti card acara & pengantin */
+.love-card {
+  flex: 0 0 var(--story-card-w);
+  width: var(--story-card-w);
+  height: var(--story-card-h);
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--navy-bg, #0f1d3a);
+  font-family: ButlerRoman, serif;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  scroll-snap-align: start;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.love-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+}
+
+/* Sudut angka + lambang hati monokrom */
+.love-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #111827;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.love-corner-top {
+  top: 12px;
+  left: 14px;
+}
+
+.love-corner-bottom {
+  bottom: 12px;
+  right: 14px;
+  transform: rotate(180deg);
+}
+
+.love-rank {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.love-suit {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Isi card */
+.love-heading {
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--navy-bg, #0f1d3a);
+  line-height: 1.3;
+}
+
+.love-year {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 6px;
+  background-color: #637391; /* Selaras dengan tombol View Location */
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.love-icon {
+  font-size: 18px;
+  color: var(--navy-bg, #0f1d3a);
+  line-height: 1;
+}
+
+.love-desc {
+  color: #334155;
+  line-height: 1.6;
+}
+
+.love-photo {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 29, 58, 0.12);
+}
+
+/* Tombol navigasi & dots selaras dengan slider Wishes Wall */
+.love-nav-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--navy-bg, #0f1d3a);
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.love-nav-btn i {
+  display: block;
+  line-height: 1;
+}
+
+#lovePrevBtn i {
+  transform: translateX(-0.5px);
+}
+
+#loveNextBtn i {
+  transform: translateX(0.5px);
+}
+
+.love-nav-btn:hover {
+  background-color: #637391;
+  border-color: #637391;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.love-nav-btn:active {
+  transform: scale(0.94);
+}
+
+.love-dot-btn {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.love-dot-btn.active {
+  width: 22px;
+  background-color: #ffffff;
 }
 
 /* 6. Sign of Love & Window */

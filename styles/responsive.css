@@ -129,6 +129,25 @@
     margin-right: -18px !important;
   }
 
+ .love-story-title {
+    font-size: 2rem;
+  }
+
+  .love-story-carousel {
+    max-width: 100%;
+    margin-left: -12px; /* Menembus padding .container Bootstrap agar peek sampai tepi layar */
+    margin-right: -12px;
+  }
+
+  .love-story-track {
+    padding-inline: max(16px, calc((100% - var(--story-card-w)) / 2));
+    scroll-padding-inline: max(16px, calc((100% - var(--story-card-w)) / 2));
+  }
+
+  .love-card {
+    scroll-snap-align: center;
+  }
+
   .rsvp-section {
     padding-top: 48px !important;
     padding-bottom: 24px !important;

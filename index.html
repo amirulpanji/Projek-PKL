@@ -296,6 +296,124 @@
         </div>
       </section>
 
+      <!-- LOVE STORY SECTION (HORIZONTAL CAROUSEL) -->
+      <section id="loveStory" class="love-story-section position-relative py-5">
+        <div class="container position-relative z-2">
+          <div class="text-center mb-4" data-aos="fade-up">
+            <!-- Samakan class heading dengan judul Save the Date! / Our Gallery -->
+            <h2 class="love-story-title text-white mb-2">Our Love Story</h2>
+            <p class="love-story-subtitle fs16 mb-0">
+              Perjalanan singkat yang membawa kami hingga ke hari bahagia ini
+            </p>
+          </div>
+
+          <div class="love-story-carousel" data-aos="fade-up" data-aos-delay="100">
+            <div id="loveStoryTrack" class="love-story-track" role="region" aria-label="Carousel Love Story">
+              <!-- Card 1: 2 ♥ -->
+              <article class="love-card">
+                <div class="love-corner love-corner-top" aria-hidden="true">
+                  <span class="love-rank">2</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+
+                <h3 class="love-heading mb-1">Pertemuan Pertama</h3>
+                <p class="love-year fs12 mb-3">2021</p>
+                <div class="love-icon mb-3" aria-hidden="true">
+                  <i class="bi bi-stars"></i>
+                </div>
+                <p class="love-desc fs16 mb-0">
+                  Tak pernah menyangka pertemuan sederhana kala itu menjadi awal dari cerita panjang yang selalu kami syukuri hingga hari ini.
+                </p>
+                <!-- Opsional: hapus komentar jika ingin menambahkan foto -->
+                <!-- <img src="assets/imgs/story-1.jpg" alt="Pertemuan Pertama" class="love-photo mt-3"> -->
+
+                <div class="love-corner love-corner-bottom" aria-hidden="true">
+                  <span class="love-rank">2</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+              </article>
+
+              <!-- Card 2: 3 ♥ -->
+              <article class="love-card">
+                <div class="love-corner love-corner-top" aria-hidden="true">
+                  <span class="love-rank">3</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+
+                <h3 class="love-heading mb-1">Mulai Dekat & Berkomitmen</h3>
+                <p class="love-year fs12 mb-3">2022</p>
+                <div class="love-icon mb-3" aria-hidden="true">
+                  <i class="bi bi-chat-heart"></i>
+                </div>
+                <p class="love-desc fs16 mb-0">
+                  Dari obrolan ringan dan tawa sehari-hari, tumbuh rasa nyaman untuk saling mengenal lebih dalam serta melangkah bersama.
+                </p>
+
+                <div class="love-corner love-corner-bottom" aria-hidden="true">
+                  <span class="love-rank">3</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+              </article>
+
+              <!-- Card 3: 4 ♥ -->
+              <article class="love-card">
+                <div class="love-corner love-corner-top" aria-hidden="true">
+                  <span class="love-rank">4</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+
+                <h3 class="love-heading mb-1">Lamaran</h3>
+                <p class="love-year fs12 mb-3">2025</p>
+                <div class="love-icon mb-3" aria-hidden="true">
+                  <i class="bi bi-gem"></i>
+                </div>
+                <p class="love-desc fs16 mb-0">
+                  Atas restu kedua orang tua dan keluarga, kami mengikat niat baik untuk melangkah menuju ikatan suci yang lebih serius.
+                </p>
+
+                <div class="love-corner love-corner-bottom" aria-hidden="true">
+                  <span class="love-rank">4</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+              </article>
+
+              <!-- Card 4: A ♥ -->
+              <article class="love-card">
+                <div class="love-corner love-corner-top" aria-hidden="true">
+                  <span class="love-rank">A</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+
+                <h3 class="love-heading mb-1">Menuju Hari Bahagia</h3>
+                <p class="love-year fs12 mb-3">07 Desember 2026</p>
+                <div class="love-icon mb-3" aria-hidden="true">
+                  <i class="bi bi-heart"></i>
+                </div>
+                <p class="love-desc fs16 mb-0">
+                  Dengan memohon rahmat Allah SWT, kami siap memulai lembaran baru sebagai keluarga yang sakinah, mawaddah, warahmah.
+                </p>
+
+                <div class="love-corner love-corner-bottom" aria-hidden="true">
+                  <span class="love-rank">A</span>
+                  <i class="bi bi-suit-heart-fill love-suit"></i>
+                </div>
+              </article>
+            </div>
+
+            <!-- Kontrol Navigasi Carousel -->
+            <div class="love-story-controls d-flex align-items-center justify-content-center gap-3 mt-2">
+              <button type="button" id="lovePrevBtn" class="love-nav-btn" aria-label="Cerita sebelumnya">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              <div id="loveStoryDots" class="love-dots d-flex align-items-center gap-2" aria-label="Indikator slide cerita"></div>
+              <button type="button" id="loveNextBtn" class="love-nav-btn" aria-label="Cerita berikutnya">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. SIGN OF LOVE & WINDOW SECTION -->
       <section class="gift-section position-relative z-2 py-5 mt-3">
         <img src="assets/imgs/bouquet.png" alt="" aria-hidden="true" class="corner-bouquet bouquet-left" />
@@ -1096,5 +1214,6 @@
     }
   })();
 </script>
+<script src="js/loveCarousel.js"></script>
 </body>
 </html>
