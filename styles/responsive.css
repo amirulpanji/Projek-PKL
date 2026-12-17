@@ -3,6 +3,21 @@
    ========================================= */
 @media (max-width: 767.98px) {
 
+  .opening-cover,
+  .opening-cover .cover-content,
+  .opening-cover .cover-bouquet {
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+  }
+
+  .opening-cover.is-opening {
+    transform: translateY(-100%);
+  }
+
+  main.navy-theme.is-revealing > section:first-of-type {
+    animation: none;
+  }
+
   .cover-bouquet {
     width: 280px;
     opacity: 0.6;
