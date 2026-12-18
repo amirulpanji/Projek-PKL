@@ -12,21 +12,21 @@
     const defaultWishes = [
       {
         name: 'Reza & Ladesh',
-        attendance: 'Hadir (2 Tamu)',
+        attendance: '2 Guest',
         message: 'Selamat menempuh hidup baru Siti & Ijay! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.',
-        time: 'Baru saja'
+        time: 'Recently'
       },
       {
         name: 'Afgan Mareno',
-        attendance: 'Hadir (1 Tamu)',
+        attendance: '1 Guest',
         message: 'Barakallahu lakuma wa baraka alaikuma. Lancar terus sampai hari H bro!',
-        time: '2 jam lalu'
+        time: '2 hours ago'
       },
       {
         name: 'Keluarga Besar Bpk. Fuad',
-        attendance: 'Berhalangan Hadir',
+        attendance: 'Unable to Attend',
         message: 'Mohon maaf belum bisa hadir langsung, doa terbaik selalu menyertai pernikahan kalian berdua.',
-        time: '1 hari lalu'
+        time: '1 day ago'
       }
     ];
 
@@ -54,7 +54,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (err) {
-        console.warn('Gagal menyimpan ucapan:', err);
+        console.warn('Failed to save wish:', err);
       }
     }
 
@@ -91,16 +91,16 @@
     function renderWishes() {
       const list = getWishes();
       if (wishesCount) {
-        wishesCount.textContent = `${list.length} Ucapan`;
+        wishesCount.textContent = `${list.length} Wishes`;
       }
 
       wishesList.innerHTML = list
         .map((item) => {
-          const safeName = escapeHtml(item.name || 'Tamu');
-          const safeAtt = escapeHtml(item.attendance || 'Hadir');
+          const safeName = escapeHtml(item.name || 'Guest');
+          const safeAtt = escapeHtml(item.attendance || 'Attend');
           const safeMsg = escapeHtml(item.message || '');
-          const safeTime = escapeHtml(item.time || 'Baru saja');
-          const isAbsent = safeAtt.toLowerCase().includes('berhalangan') || safeAtt === '0';
+          const safeTime = escapeHtml(item.time || 'Recently');
+          const isAbsent = safeAtt.toLowerCase().includes('Unable to attend') || safeAtt === '0';
 
           return `
             <div class="wish-slide text-start">
@@ -169,7 +169,7 @@
           name,
           attendance,
           message,
-          time: 'Baru saja'
+          time: 'Recently'
         });
 
         saveWishes(current);
